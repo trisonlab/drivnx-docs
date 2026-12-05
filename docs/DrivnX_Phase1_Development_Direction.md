@@ -259,6 +259,8 @@ AI should **accelerate understanding, not become the source of truth**. It can s
 | External AI | Primary quality path; one approved provider; off until explicitly enabled. | Approved context leaves the device; needs clear disclosure |
 | Local AI (Ollama) | Privacy / offline option; experimental at first. | Quality depends on model and user hardware |
 
+*Note (2026-12-05): by the user's decision after team feedback, both AI modes go through one OpenAI-compatible layer. External AI is any `https` endpoint the user brings a key for, with low-cost recommended presets and custom entries labelled "Not evaluated by DrivnX", rather than one approved provider. Local AI is first-class rather than experimental: any loopback endpoint (Ollama by default, or llama-server), with permissively licensed small models such as Phi-4-mini and Qwen3 tested first. See [ADR 0013](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0013-ai-provider-and-models.md).*
+
 ### What AI is allowed to see
 
 | Sent by default (metadata only) | Needs separate consent |
@@ -447,7 +449,7 @@ Assign one product/design owner and one engineering owner per reference. Each pr
 | M8 AI enablement | Provider abstraction, structured outputs, external provider, context preview, review, Ollama adapter | Atlan, Ollama |
 | M9 Hardening | Security baseline, export, representative datasets, E2E tests, user validation | — |
 
-*Note (2026-12-04): by the user's decision, M8 is AI on the Profile screen and no longer waits for M6 or M7: Explain finding (with patterns for values that don't fit), Explain column, What to look at first, Find hidden missing values and Explain changes, shown but never saved, with the provider abstraction, context preview, Anthropic and Ollama. It also brings three non-AI parts: not-fitting values on request, per-column missing-value markers, and a rule-based comparison of two runs. The AI ranking of findings ships in M8, while M5 keeps rule-based prioritisation and the executive summary. Draft description moves to the M6 spec, Suggest identifier and Suggest contract rule to M7, and Suggest relationship follows M5. This replaces the 2026-11-17 note. See `.ai/knowledge/requirements/DRIVN-74.md` (draft) in drivnx-web.*
+*Note (2026-12-05): by the user's decision after team feedback, M8's first slice is Explain finding (with patterns for values that don't fit) and Explain column, for every profiled source, shown but never saved, through one OpenAI-compatible layer for local AI or the user's own key, with the context preview. It no longer waits for M6 or M7. Spike 4 is split: 4a picks models and prompts with a script before any app work, and 4b checks the built flow with users. *What to look at first* moves to M5, so ranking is designed once with the Executive Overview; missing-value markers and *Explain changes* become follow-up specs if still needed after M5. Draft description moves to the M6 spec, and Suggest identifier and Suggest contract rule to M7. This replaces the 2026-12-04 and 2026-11-17 notes. See `.ai/knowledge/requirements/DRIVN-74.md` (draft) in drivnx-web.*
 
 *Note (2026-11-05): by the user's decision, M3 for CSV files comes before the rest of M2. Only correcting how a CSV is read moves forward, and XLSX, Parquet, the file browser, and Recent and Pinned tables follow. See `.ai/knowledge/requirements/CFX-APP-csv-profile.md` in drivnx-web.*
 
