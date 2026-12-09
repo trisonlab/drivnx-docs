@@ -259,7 +259,7 @@ AI should **accelerate understanding, not become the source of truth**. It can s
 | External AI | Primary quality path; one approved provider; off until explicitly enabled. | Approved context leaves the device; needs clear disclosure |
 | Local AI (Ollama) | Privacy / offline option; experimental at first. | Quality depends on model and user hardware |
 
-*Note (2026-12-05): by the user's decision after team feedback, both AI modes go through one OpenAI-compatible layer. External AI is any `https` endpoint the user brings a key for, with low-cost recommended presets and custom entries labelled "Not evaluated by DrivnX", rather than one approved provider. Local AI is first-class rather than experimental: any loopback endpoint (Ollama by default, or llama-server), with permissively licensed small models such as Phi-4-mini and Qwen3 tested first. See [ADR 0013](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0013-ai-provider-and-models.md).*
+*Note (2026-12-05): by the user's decision after team feedback, both AI modes go through one OpenAI-compatible layer. External AI is any `https` endpoint the user brings a key for, with low-cost recommended presets and custom entries labelled "Not evaluated by DrivnX", rather than one approved provider. Local AI is first-class rather than experimental: any loopback endpoint (Ollama by default, or llama-server), with permissively licensed small models such as Phi-4-mini and Qwen3 tested first. See [ADR 0014](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0014-ai-provider-and-models.md).*
 
 ### What AI is allowed to see
 
@@ -521,7 +521,7 @@ Use **synthetic datasets only** (e.g. clean retail data, duplicated IDs, mixed d
 | AI suggestion wording | "Suggestion" vs "Proposal" in the UI |
 | AI consent granularity | Workspace-level vs per-request approval |
 
-*Note (2026-11-17): proposed answers to the open AI decisions, pending acceptance: the external provider is Anthropic with a fixed model allow-list, and the local model is chosen by spike 4 ([ADR 0013](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0013-ai-provider-and-models.md)); consent is a workspace-level opt-in with a preview on every request, and raw values are approved per request ([ADR 0014](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0014-ai-consent-and-context-policy.md)); the UI says "Suggestion". The output contract is in [ADR 0015](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0015-ai-output-contract.md).*
+*Note (2026-11-17): proposed answers to the open AI decisions, pending acceptance: the external provider is Anthropic with a fixed model allow-list, and the local model is chosen by spike 4 ([ADR 0014](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0014-ai-provider-and-models.md)); consent is a workspace-level opt-in with a preview on every request, and raw values are approved per request ([ADR 0015](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0015-ai-consent-and-context-policy.md)); the UI says "Suggestion". The output contract is in [ADR 0016](https://github.com/trisonlab/drivnx-web/blob/main/docs/adr/0016-ai-output-contract.md).*
 
 ### Inconsistencies found across the source documents
 
